@@ -1,0 +1,21 @@
+# Template kpkg.r 1.3.0: github/image-cleanup.yaml
+# Deletes from ghcr.io the images of the deleted branches, which r-image
+# (workflow CI) leaves behind: the reusable workflow r-image-cleanup of
+# https://github.com/kbosirany/kpkg.r. Its version is the tag after `@`.
+# Keeps `main`, `dev`, the open branches and what they reference. Weekly,
+# or by hand: Actions > image-cleanup > Run workflow.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+name: image-cleanup
+
+permissions: read-all
+
+jobs:
+  cleanup:
+    uses: kbosirany/kpkg.r/.github/workflows/r-image-cleanup.yaml@v1
+    # To delete the versions of the image on ghcr.io
+    permissions:
+      packages: write

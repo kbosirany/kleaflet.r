@@ -1,0 +1,20 @@
+# Template kpkg.r 1.3.0: github/lint.yaml
+# actionlint checks the workflows of .github/workflows/: their syntax, the
+# expressions and the inputs of the actions they use. Apart from CI: it
+# does not need the image (kpkg.r#72).
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+name: lint
+
+permissions: read-all
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: raven-actions/actionlint@v2

@@ -1,0 +1,54 @@
+# Template kpkg.r 1.3.0: github/CI.yaml
+# Continuous integration of the package in the image of its Dockerfile
+# (kpkg.r::use_kpkg_docker()): the reusable workflows of
+# https://github.com/kbosirany/kpkg.r, at the tag after `@`. As a pipeline
+# of GitLab, the job `image` runs first, once, and the others wait for it.
+# - image: r-image builds the image when DESCRIPTION or the Dockerfile
+#   change, else uses the one of main or dev;
+# - check: R CMD check with R release on Ubuntu, in the image (macOS
+#   and Windows: workflow R-CMD-check-os, on main and dev only);
+# - coverage: test coverage with covr, uploaded to Codecov (secret
+#   CODECOV_TOKEN, see https://app.codecov.io);
+# - pkgdown: site on the gh-pages branch, main at the root and dev in
+#   /dev, by dev/build_site.R when the package has it (folder of the
+#   site: KPKG_DEST), else pkgdown::build_site().
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+name: CI
+
+permissions: read-all
+
+jobs:
+  image:
+    uses: kbosirany/kpkg.r/.github/workflows/r-image.yaml@v1
+    # To push the image to ghcr.io
+    permissions:
+      contents: read
+      packages: write
+
+  check:
+    needs: image
+    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v1
+    with:
+      os: '["ubuntu-latest"]'
+      image: ${{ needs.image.outputs.image }}
+
+  coverage:
+    needs: image
+    uses: kbosirany/kpkg.r/.github/workflows/r-coverage.yaml@v1
+    with:
+      image: ${{ needs.image.outputs.image }}
+    secrets: inherit
+
+  pkgdown:
+    needs: image
+    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v1
+    with:
+      image: ${{ needs.image.outputs.image }}
+    # To push the site to the gh-pages branch
+    permissions:
+      contents: write
