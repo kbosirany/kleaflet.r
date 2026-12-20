@@ -1,0 +1,21 @@
+# Template kpkg.r 1.3.0: github/R-CMD-check-os.yaml
+# R CMD check with R release on macOS and Windows, on the runners: the
+# reusable workflow r-check of https://github.com/kbosirany/kpkg.r. Its
+# version is the tag after `@`. Apart from Ubuntu (workflow CI or
+# R-CMD-check): on pushes to main and dev only, not on pull requests,
+# where they would cost minutes (macOS) for rare failures. To test a
+# branch before merging it: Actions > R-CMD-check-os > Run workflow.
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+name: R-CMD-check-os
+
+permissions: read-all
+
+jobs:
+  check:
+    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v1
+    with:
+      os: '["macos-latest", "windows-latest"]'

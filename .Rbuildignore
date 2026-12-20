@@ -5,7 +5,10 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
-^dev$
 ^README\.Rmd$
 ^\.github$
 ^\.claude$
+^Dockerfile$
+^\.dockerignore$
+^\.devcontainer$
+^AGENTS\.md$

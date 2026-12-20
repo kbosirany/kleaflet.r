@@ -6,7 +6,7 @@ run devtools::build_readme(). -->
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/kbosirany/kleaflet.r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kbosirany/kleaflet.r/actions/workflows/R-CMD-check.yaml)
+[![CI](https://github.com/kbosirany/kleaflet.r/actions/workflows/CI.yaml/badge.svg)](https://github.com/kbosirany/kleaflet.r/actions/workflows/CI.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/kbosirany/kleaflet.r/graph/badge.svg)](https://app.codecov.io/gh/kbosirany/kleaflet.r)
 [![Lifecycle:
@@ -68,11 +68,11 @@ kleaflet(nc, fill = "SID74", theme = "inrae", title = "Cases in 1974",
 as_leaflet(kleaflet(quakes, color = "mag")) |> leaflet::addScaleBar()
 ```
 
-See `vignette("kleaflet")` (“Get started”) for the full tour: input
+See `vignette("kleaflet-r")` (“Get started”) for the full tour: input
 data, layer types, colours and legends, popups and labels, groups,
 themes, composing maps, and extending kleaflet.r with your own input
 classes, layer types and themes.
 
 Branch, version and release conventions are those of
 [kpkg.r](https://github.com/kbosirany/kpkg.r):
-`vignette("workflow", package = "kpkg.r")`.
+`vignette("kpkg-r", package = "kpkg.r")`.

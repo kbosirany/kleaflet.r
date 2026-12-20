@@ -1,0 +1,23 @@
+// Development container of kleaflet.r, from kpkg.r::use_kpkg_docker():
+// the image of the CI, built from the Dockerfile, to check the package
+// before a push, e.g. rcmdcheck::rcmdcheck() or testthat::test_local().
+// The code is mounted, not copied: .dockerignore keeps only DESCRIPTION.
+{
+  "name": "kleaflet.r",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  // A user who is not root, given the UID of the host user on Linux: the
+  // files written in the package stay yours. Not in the Dockerfile: the
+  // jobs of the CI run as root
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "r",
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": false
+    }
+  },
+  "remoteUser": "r"
+}
