@@ -14,7 +14,6 @@ counterpart of [kggplot](https://github.com/kbosirany/kggplot).
 ## Installation
 
 ``` r
-
 # install.packages("pak")
 pak::pak("kbosirany/kleaflet.r")
 ```
@@ -22,7 +21,6 @@ pak::pak("kbosirany/kleaflet.r")
 ## Example
 
 ``` r
-
 library(kleaflet.r)
 
 # Points coloured by a column: palette, legend and popups included
@@ -55,7 +53,7 @@ as_leaflet(kleaflet(quakes, color = "mag")) |> leaflet::addScaleBar()
 ```
 
 See
-[`vignette("kleaflet")`](https://kbosirany.github.io/kleaflet.r/dev/articles/kleaflet.md)
+[`vignette("kleaflet-r")`](https://kbosirany.github.io/kleaflet.r/dev/articles/kleaflet-r.md)
 (“Get started”) for the full tour: input data, layer types, colours and
 legends, popups and labels, groups, themes, composing maps, and
 extending kleaflet.r with your own input classes, layer types and
@@ -63,7 +61,7 @@ themes.
 
 Branch, version and release conventions are those of
 [kpkg.r](https://github.com/kbosirany/kpkg.r):
-`vignette("workflow", package = "kpkg.r")`.
+`vignette("kpkg-r", package = "kpkg.r")`.
 
 # Package index
 
@@ -102,4 +100,4 @@ Branch, version and release conventions are those of
 ### All vignettes
 
 - [Get started with
-  kleaflet.r](https://kbosirany.github.io/kleaflet.r/dev/articles/kleaflet.md):
+  kleaflet.r](https://kbosirany.github.io/kleaflet.r/dev/articles/kleaflet-r.md):
